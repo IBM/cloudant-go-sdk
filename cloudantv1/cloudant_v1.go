@@ -234,8 +234,13 @@ func (cloudant *CloudantV1) GetServerInformationWithContext(ctx context.Context,
 }
 
 // GetCapacityThroughputInformation : Retrieve provisioned throughput capacity information
+// This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+// [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to view
+// the configured throughput blocks.
+//
 // View the amount of provisioned throughput capacity that is allocated to an IBM Cloudant instance and what is the
 // target provisioned throughput capacity.
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) GetCapacityThroughputInformation(getCapacityThroughputInformationOptions *GetCapacityThroughputInformationOptions) (result *CapacityThroughputInformation, response *core.DetailedResponse, err error) {
 	result, response, err = cloudant.GetCapacityThroughputInformationWithContext(context.Background(), getCapacityThroughputInformationOptions)
 	err = core.RepurposeSDKProblem(err, "")
@@ -243,7 +248,9 @@ func (cloudant *CloudantV1) GetCapacityThroughputInformation(getCapacityThroughp
 }
 
 // GetCapacityThroughputInformationWithContext is an alternate form of the GetCapacityThroughputInformation method which supports a Context parameter
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) GetCapacityThroughputInformationWithContext(ctx context.Context, getCapacityThroughputInformationOptions *GetCapacityThroughputInformationOptions) (result *CapacityThroughputInformation, response *core.DetailedResponse, err error) {
+	core.GetLogger().Warn("A deprecated operation has been invoked: GetCapacityThroughputInformation")
 	err = core.ValidateStruct(getCapacityThroughputInformationOptions, "getCapacityThroughputInformationOptions")
 	if err != nil {
 		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
@@ -295,8 +302,13 @@ func (cloudant *CloudantV1) GetCapacityThroughputInformationWithContext(ctx cont
 }
 
 // PutCapacityThroughputConfiguration : Update the target provisioned throughput capacity
+// This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+// [`Update a resource instance`](/docs/apis/resource-controller/resource-controller#update-resource-instance) method to
+// set the throughput blocks.
+//
 // Sets the target provisioned throughput capacity for an IBM Cloudant instance. When target capacity is changed, the
 // current capacity asynchronously changes to meet the target capacity.
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) PutCapacityThroughputConfiguration(putCapacityThroughputConfigurationOptions *PutCapacityThroughputConfigurationOptions) (result *CapacityThroughputInformation, response *core.DetailedResponse, err error) {
 	result, response, err = cloudant.PutCapacityThroughputConfigurationWithContext(context.Background(), putCapacityThroughputConfigurationOptions)
 	err = core.RepurposeSDKProblem(err, "")
@@ -304,7 +316,9 @@ func (cloudant *CloudantV1) PutCapacityThroughputConfiguration(putCapacityThroug
 }
 
 // PutCapacityThroughputConfigurationWithContext is an alternate form of the PutCapacityThroughputConfiguration method which supports a Context parameter
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) PutCapacityThroughputConfigurationWithContext(ctx context.Context, putCapacityThroughputConfigurationOptions *PutCapacityThroughputConfigurationOptions) (result *CapacityThroughputInformation, response *core.DetailedResponse, err error) {
+	core.GetLogger().Warn("A deprecated operation has been invoked: PutCapacityThroughputConfiguration")
 	err = core.ValidateNotNil(putCapacityThroughputConfigurationOptions, "putCapacityThroughputConfigurationOptions cannot be nil")
 	if err != nil {
 		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
@@ -3514,7 +3528,12 @@ func (cloudant *CloudantV1) GetActiveTasksWithContext(ctx context.Context, getAc
 }
 
 // GetActivityTrackerEvents : Retrieve activity tracking events information
+// This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+// [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to view
+// event types.
+//
 // Check event types sent to IBM Cloud Activity Tracker Event Routing for the IBM Cloudant instance.
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) GetActivityTrackerEvents(getActivityTrackerEventsOptions *GetActivityTrackerEventsOptions) (result *ActivityTrackerEvents, response *core.DetailedResponse, err error) {
 	result, response, err = cloudant.GetActivityTrackerEventsWithContext(context.Background(), getActivityTrackerEventsOptions)
 	err = core.RepurposeSDKProblem(err, "")
@@ -3522,7 +3541,9 @@ func (cloudant *CloudantV1) GetActivityTrackerEvents(getActivityTrackerEventsOpt
 }
 
 // GetActivityTrackerEventsWithContext is an alternate form of the GetActivityTrackerEvents method which supports a Context parameter
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) GetActivityTrackerEventsWithContext(ctx context.Context, getActivityTrackerEventsOptions *GetActivityTrackerEventsOptions) (result *ActivityTrackerEvents, response *core.DetailedResponse, err error) {
+	core.GetLogger().Warn("A deprecated operation has been invoked: GetActivityTrackerEvents")
 	err = core.ValidateStruct(getActivityTrackerEventsOptions, "getActivityTrackerEventsOptions")
 	if err != nil {
 		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
@@ -3574,7 +3595,12 @@ func (cloudant *CloudantV1) GetActivityTrackerEventsWithContext(ctx context.Cont
 }
 
 // PostActivityTrackerEvents : Modify activity tracking events configuration
+// This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+// [`Update a resource instance`](/docs/apis/resource-controller/resource-controller#update-resource-instance) method to
+// configure event types.
+//
 // Configure event types sent to IBM Cloud Activity Tracker Event Routing for the IBM Cloudant instance.
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) PostActivityTrackerEvents(postActivityTrackerEventsOptions *PostActivityTrackerEventsOptions) (result *Ok, response *core.DetailedResponse, err error) {
 	result, response, err = cloudant.PostActivityTrackerEventsWithContext(context.Background(), postActivityTrackerEventsOptions)
 	err = core.RepurposeSDKProblem(err, "")
@@ -3582,7 +3608,9 @@ func (cloudant *CloudantV1) PostActivityTrackerEvents(postActivityTrackerEventsO
 }
 
 // PostActivityTrackerEventsWithContext is an alternate form of the PostActivityTrackerEvents method which supports a Context parameter
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) PostActivityTrackerEventsWithContext(ctx context.Context, postActivityTrackerEventsOptions *PostActivityTrackerEventsOptions) (result *Ok, response *core.DetailedResponse, err error) {
+	core.GetLogger().Warn("A deprecated operation has been invoked: PostActivityTrackerEvents")
 	err = core.ValidateNotNil(postActivityTrackerEventsOptions, "postActivityTrackerEventsOptions cannot be nil")
 	if err != nil {
 		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
@@ -3650,7 +3678,12 @@ func (cloudant *CloudantV1) PostActivityTrackerEventsWithContext(ctx context.Con
 }
 
 // GetCapacityDatabasesInformation : Retrieve maximum allowed database count
+// This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+// [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to view
+// the database limit.
+//
 // Retrieves the maximum number of databases currently allowed in the instance.
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) GetCapacityDatabasesInformation(getCapacityDatabasesInformationOptions *GetCapacityDatabasesInformationOptions) (result *CapacityDatabasesInformation, response *core.DetailedResponse, err error) {
 	result, response, err = cloudant.GetCapacityDatabasesInformationWithContext(context.Background(), getCapacityDatabasesInformationOptions)
 	err = core.RepurposeSDKProblem(err, "")
@@ -3658,7 +3691,9 @@ func (cloudant *CloudantV1) GetCapacityDatabasesInformation(getCapacityDatabases
 }
 
 // GetCapacityDatabasesInformationWithContext is an alternate form of the GetCapacityDatabasesInformation method which supports a Context parameter
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) GetCapacityDatabasesInformationWithContext(ctx context.Context, getCapacityDatabasesInformationOptions *GetCapacityDatabasesInformationOptions) (result *CapacityDatabasesInformation, response *core.DetailedResponse, err error) {
+	core.GetLogger().Warn("A deprecated operation has been invoked: GetCapacityDatabasesInformation")
 	err = core.ValidateStruct(getCapacityDatabasesInformationOptions, "getCapacityDatabasesInformationOptions")
 	if err != nil {
 		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
@@ -3710,7 +3745,13 @@ func (cloudant *CloudantV1) GetCapacityDatabasesInformationWithContext(ctx conte
 }
 
 // GetCurrentDatabasesInformation : Retrieve current database count
+// This API is available only for Gen 1 instances. For Gen 2 instances, use the IBM Cloud Monitoring APIs. For example,
+// use
+// [Prometheus instant queries](/docs/monitoring?topic=monitoring-metrics_api#metrics-api-sample-prom) to retrieve
+// database count metrics.
+//
 // Retrieves the current number of databases that exist in the instance.
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) GetCurrentDatabasesInformation(getCurrentDatabasesInformationOptions *GetCurrentDatabasesInformationOptions) (result *CurrentDatabasesInformation, response *core.DetailedResponse, err error) {
 	result, response, err = cloudant.GetCurrentDatabasesInformationWithContext(context.Background(), getCurrentDatabasesInformationOptions)
 	err = core.RepurposeSDKProblem(err, "")
@@ -3718,7 +3759,9 @@ func (cloudant *CloudantV1) GetCurrentDatabasesInformation(getCurrentDatabasesIn
 }
 
 // GetCurrentDatabasesInformationWithContext is an alternate form of the GetCurrentDatabasesInformation method which supports a Context parameter
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) GetCurrentDatabasesInformationWithContext(ctx context.Context, getCurrentDatabasesInformationOptions *GetCurrentDatabasesInformationOptions) (result *CurrentDatabasesInformation, response *core.DetailedResponse, err error) {
+	core.GetLogger().Warn("A deprecated operation has been invoked: GetCurrentDatabasesInformation")
 	err = core.ValidateStruct(getCurrentDatabasesInformationOptions, "getCurrentDatabasesInformationOptions")
 	if err != nil {
 		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
@@ -3770,8 +3813,14 @@ func (cloudant *CloudantV1) GetCurrentDatabasesInformationWithContext(ctx contex
 }
 
 // GetCurrentThroughputInformation : Retrieve the current provisioned throughput capacity consumption
+// This API is available only for Gen 1 instances. For Gen 2 instances, use the IBM Cloud Monitoring APIs. For example,
+// use
+// [Prometheus instant queries](/docs/monitoring?topic=monitoring-metrics_api#metrics-api-sample-prom) to retrieve
+// throughput consumption metrics.
+//
 // View the current consumption of provisioned throughput capacity for an IBM Cloudant instance. The current consumption
 // shows the quantities of reads, writes, and global queries conducted against the instance for a given second.
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) GetCurrentThroughputInformation(getCurrentThroughputInformationOptions *GetCurrentThroughputInformationOptions) (result *CurrentThroughputInformation, response *core.DetailedResponse, err error) {
 	result, response, err = cloudant.GetCurrentThroughputInformationWithContext(context.Background(), getCurrentThroughputInformationOptions)
 	err = core.RepurposeSDKProblem(err, "")
@@ -3779,7 +3828,9 @@ func (cloudant *CloudantV1) GetCurrentThroughputInformation(getCurrentThroughput
 }
 
 // GetCurrentThroughputInformationWithContext is an alternate form of the GetCurrentThroughputInformation method which supports a Context parameter
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) GetCurrentThroughputInformationWithContext(ctx context.Context, getCurrentThroughputInformationOptions *GetCurrentThroughputInformationOptions) (result *CurrentThroughputInformation, response *core.DetailedResponse, err error) {
+	core.GetLogger().Warn("A deprecated operation has been invoked: GetCurrentThroughputInformation")
 	err = core.ValidateStruct(getCurrentThroughputInformationOptions, "getCurrentThroughputInformationOptions")
 	if err != nil {
 		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
@@ -4004,41 +4055,26 @@ func (cloudant *CloudantV1) PostIndexInfoWithContext(ctx context.Context, postIn
 	builder.AddHeader("Content-Type", "application/json")
 
 	body := make(map[string]interface{})
-	if postIndexInfoOptions.AttEncodingInfo != nil {
-		body["att_encoding_info"] = postIndexInfoOptions.AttEncodingInfo
-	}
-	if postIndexInfoOptions.Attachments != nil {
-		body["attachments"] = postIndexInfoOptions.Attachments
-	}
-	if postIndexInfoOptions.Conflicts != nil {
-		body["conflicts"] = postIndexInfoOptions.Conflicts
-	}
 	if postIndexInfoOptions.Descending != nil {
 		body["descending"] = postIndexInfoOptions.Descending
 	}
-	if postIndexInfoOptions.IncludeDocs != nil {
-		body["include_docs"] = postIndexInfoOptions.IncludeDocs
+	if postIndexInfoOptions.EndKey != nil {
+		body["end_key"] = postIndexInfoOptions.EndKey
 	}
 	if postIndexInfoOptions.InclusiveEnd != nil {
 		body["inclusive_end"] = postIndexInfoOptions.InclusiveEnd
-	}
-	if postIndexInfoOptions.Limit != nil {
-		body["limit"] = postIndexInfoOptions.Limit
-	}
-	if postIndexInfoOptions.Skip != nil {
-		body["skip"] = postIndexInfoOptions.Skip
-	}
-	if postIndexInfoOptions.UpdateSeq != nil {
-		body["update_seq"] = postIndexInfoOptions.UpdateSeq
-	}
-	if postIndexInfoOptions.EndKey != nil {
-		body["end_key"] = postIndexInfoOptions.EndKey
 	}
 	if postIndexInfoOptions.Key != nil {
 		body["key"] = postIndexInfoOptions.Key
 	}
 	if postIndexInfoOptions.Keys != nil {
 		body["keys"] = postIndexInfoOptions.Keys
+	}
+	if postIndexInfoOptions.Limit != nil {
+		body["limit"] = postIndexInfoOptions.Limit
+	}
+	if postIndexInfoOptions.Skip != nil {
+		body["skip"] = postIndexInfoOptions.Skip
 	}
 	if postIndexInfoOptions.StartKey != nil {
 		body["start_key"] = postIndexInfoOptions.StartKey
@@ -7638,9 +7674,12 @@ func (cloudant *CloudantV1) GetSessionInformationWithContext(ctx context.Context
 }
 
 // PostApiKeys : Generates API keys for apps or persons to enable database access
+// This API is available only for Gen 1 instances. For Gen 2 instances, use IAM authentication instead.
+//
 // Generates API keys to enable database access for a person or application, but without creating a new IBM Cloudant
 // account for that person or application. An API key is a randomly generated username and password. The key is given
 // the wanted access permissions for a database.
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) PostApiKeys(postApiKeysOptions *PostApiKeysOptions) (result *ApiKeysResult, response *core.DetailedResponse, err error) {
 	result, response, err = cloudant.PostApiKeysWithContext(context.Background(), postApiKeysOptions)
 	err = core.RepurposeSDKProblem(err, "")
@@ -7648,7 +7687,9 @@ func (cloudant *CloudantV1) PostApiKeys(postApiKeysOptions *PostApiKeysOptions) 
 }
 
 // PostApiKeysWithContext is an alternate form of the PostApiKeys method which supports a Context parameter
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) PostApiKeysWithContext(ctx context.Context, postApiKeysOptions *PostApiKeysOptions) (result *ApiKeysResult, response *core.DetailedResponse, err error) {
+	core.GetLogger().Warn("A deprecated operation has been invoked: PostApiKeys")
 	err = core.ValidateStruct(postApiKeysOptions, "postApiKeysOptions")
 	if err != nil {
 		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
@@ -7700,6 +7741,8 @@ func (cloudant *CloudantV1) PostApiKeysWithContext(ctx context.Context, postApiK
 }
 
 // PutCloudantSecurityConfiguration : Modify only Cloudant related database permissions
+// This API is available for Gen 1 instances only. For Gen 2 instances, use IAM authentication instead.
+//
 // Modify only Cloudant related permissions to database. Be careful: by removing an API key from the list, you remove
 // the API key from the list of users that have access to the database.
 //
@@ -7708,6 +7751,7 @@ func (cloudant *CloudantV1) PostApiKeysWithContext(ctx context.Context, postApiK
 // The `nobody` username applies to all unauthenticated connection attempts. For example, if an application tries to
 // read data from a database, but did not identify itself, the task can continue only if the `nobody` user has the role
 // `_reader`.
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) PutCloudantSecurityConfiguration(putCloudantSecurityConfigurationOptions *PutCloudantSecurityConfigurationOptions) (result *Ok, response *core.DetailedResponse, err error) {
 	result, response, err = cloudant.PutCloudantSecurityConfigurationWithContext(context.Background(), putCloudantSecurityConfigurationOptions)
 	err = core.RepurposeSDKProblem(err, "")
@@ -7715,7 +7759,9 @@ func (cloudant *CloudantV1) PutCloudantSecurityConfiguration(putCloudantSecurity
 }
 
 // PutCloudantSecurityConfigurationWithContext is an alternate form of the PutCloudantSecurityConfiguration method which supports a Context parameter
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) PutCloudantSecurityConfigurationWithContext(ctx context.Context, putCloudantSecurityConfigurationOptions *PutCloudantSecurityConfigurationOptions) (result *Ok, response *core.DetailedResponse, err error) {
+	core.GetLogger().Warn("A deprecated operation has been invoked: PutCloudantSecurityConfiguration")
 	err = core.ValidateNotNil(putCloudantSecurityConfigurationOptions, "putCloudantSecurityConfigurationOptions cannot be nil")
 	if err != nil {
 		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
@@ -7964,8 +8010,13 @@ func (cloudant *CloudantV1) PutSecurityWithContext(ctx context.Context, putSecur
 }
 
 // GetCorsInformation : Retrieve CORS configuration information
+// This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+// [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to view
+// the CORS configuration.
+//
 // Lists all Cross-origin resource sharing (CORS) configuration. CORS defines a way in which the browser and the server
 // interact to determine whether or not to allow the request.
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) GetCorsInformation(getCorsInformationOptions *GetCorsInformationOptions) (result *CorsInformation, response *core.DetailedResponse, err error) {
 	result, response, err = cloudant.GetCorsInformationWithContext(context.Background(), getCorsInformationOptions)
 	err = core.RepurposeSDKProblem(err, "")
@@ -7973,7 +8024,9 @@ func (cloudant *CloudantV1) GetCorsInformation(getCorsInformationOptions *GetCor
 }
 
 // GetCorsInformationWithContext is an alternate form of the GetCorsInformation method which supports a Context parameter
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) GetCorsInformationWithContext(ctx context.Context, getCorsInformationOptions *GetCorsInformationOptions) (result *CorsInformation, response *core.DetailedResponse, err error) {
+	core.GetLogger().Warn("A deprecated operation has been invoked: GetCorsInformation")
 	err = core.ValidateStruct(getCorsInformationOptions, "getCorsInformationOptions")
 	if err != nil {
 		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
@@ -8025,8 +8078,13 @@ func (cloudant *CloudantV1) GetCorsInformationWithContext(ctx context.Context, g
 }
 
 // PutCorsConfiguration : Modify CORS configuration
+// This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+// [`Update a resource instance`](/docs/apis/resource-controller/resource-controller#update-resource-instance) method to
+// set the CORS configuration.
+//
 // Sets the CORS configuration. The configuration applies to all databases and all account level endpoints in your
 // account.
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) PutCorsConfiguration(putCorsConfigurationOptions *PutCorsConfigurationOptions) (result *Ok, response *core.DetailedResponse, err error) {
 	result, response, err = cloudant.PutCorsConfigurationWithContext(context.Background(), putCorsConfigurationOptions)
 	err = core.RepurposeSDKProblem(err, "")
@@ -8034,7 +8092,9 @@ func (cloudant *CloudantV1) PutCorsConfiguration(putCorsConfigurationOptions *Pu
 }
 
 // PutCorsConfigurationWithContext is an alternate form of the PutCorsConfiguration method which supports a Context parameter
+// Deprecated: this method is deprecated and may be removed in a future release.
 func (cloudant *CloudantV1) PutCorsConfigurationWithContext(ctx context.Context, putCorsConfigurationOptions *PutCorsConfigurationOptions) (result *Ok, response *core.DetailedResponse, err error) {
+	core.GetLogger().Warn("A deprecated operation has been invoked: PutCorsConfiguration")
 	err = core.ValidateNotNil(putCorsConfigurationOptions, "putCorsConfigurationOptions cannot be nil")
 	if err != nil {
 		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
@@ -8971,7 +9031,7 @@ func (cloudant *CloudantV1) GetDocumentShardsInfoWithContext(ctx context.Context
 	return
 }
 func getServiceComponentInfo() *core.ProblemComponent {
-	return core.NewProblemComponent(DefaultServiceName, "1.0.0-dev0.1.41")
+	return core.NewProblemComponent(DefaultServiceName, "1.0.0-dev0.1.42")
 }
 
 // ActiveTask : Schema for information about a running task.
@@ -16455,45 +16515,26 @@ type PostIndexInfoOptions struct {
 	// Path parameter to specify the database name.
 	Db *string `json:"db" validate:"required,ne="`
 
-	// Parameter to specify whether to include the encoding information for compressed attachments. This only applies when
-	// requesting documents in the response.
-	AttEncodingInfo *bool `json:"att_encoding_info,omitempty"`
-
-	// Parameter to specify whether to include attachment content in included document content or only the attachment
-	// metadata. This only applies when requesting documents in the response.
-	Attachments *bool `json:"attachments,omitempty"`
-
-	// Parameter to specify whether to include a list of conflicted revisions in each returned document. This only applies
-	// when requesting documents in the response.
-	Conflicts *bool `json:"conflicts,omitempty"`
-
 	// Parameter to specify whether to return the documents in descending by key order.
 	Descending *bool `json:"descending,omitempty"`
 
-	// Parameter to specify whether to include the full content of the documents in the response.
-	IncludeDocs *bool `json:"include_docs,omitempty"`
+	// Schema for a document ID.
+	EndKey *string `json:"end_key,omitempty"`
 
 	// Parameter to specify whether to include the specified end key in the result.
 	InclusiveEnd *bool `json:"inclusive_end,omitempty"`
-
-	// Parameter to specify the number of returned documents to limit the result to.
-	Limit *int64 `json:"limit,omitempty"`
-
-	// Parameter to specify the number of records before starting to return the results.
-	Skip *int64 `json:"skip,omitempty"`
-
-	// Parameter to specify whether to include in the response an update_seq value indicating the sequence id of the
-	// database the view reflects.
-	UpdateSeq *bool `json:"update_seq,omitempty"`
-
-	// Schema for a document ID.
-	EndKey *string `json:"end_key,omitempty"`
 
 	// Schema for a document ID.
 	Key *string `json:"key,omitempty"`
 
 	// Schema for a list of document IDs.
 	Keys []string `json:"keys,omitempty"`
+
+	// Parameter to specify the number of returned documents to limit the result to.
+	Limit *int64 `json:"limit,omitempty"`
+
+	// Parameter to specify the number of records before starting to return the results.
+	Skip *int64 `json:"skip,omitempty"`
 
 	// Schema for a document ID.
 	StartKey *string `json:"start_key,omitempty"`
@@ -16524,63 +16565,21 @@ func (_options *PostIndexInfoOptions) SetDb(db string) *PostIndexInfoOptions {
 	return _options
 }
 
-// SetAttEncodingInfo : Allow user to set AttEncodingInfo
-func (_options *PostIndexInfoOptions) SetAttEncodingInfo(attEncodingInfo bool) *PostIndexInfoOptions {
-	_options.AttEncodingInfo = core.BoolPtr(attEncodingInfo)
-	return _options
-}
-
-// SetAttachments : Allow user to set Attachments
-func (_options *PostIndexInfoOptions) SetAttachments(attachments bool) *PostIndexInfoOptions {
-	_options.Attachments = core.BoolPtr(attachments)
-	return _options
-}
-
-// SetConflicts : Allow user to set Conflicts
-func (_options *PostIndexInfoOptions) SetConflicts(conflicts bool) *PostIndexInfoOptions {
-	_options.Conflicts = core.BoolPtr(conflicts)
-	return _options
-}
-
 // SetDescending : Allow user to set Descending
 func (_options *PostIndexInfoOptions) SetDescending(descending bool) *PostIndexInfoOptions {
 	_options.Descending = core.BoolPtr(descending)
 	return _options
 }
 
-// SetIncludeDocs : Allow user to set IncludeDocs
-func (_options *PostIndexInfoOptions) SetIncludeDocs(includeDocs bool) *PostIndexInfoOptions {
-	_options.IncludeDocs = core.BoolPtr(includeDocs)
+// SetEndKey : Allow user to set EndKey
+func (_options *PostIndexInfoOptions) SetEndKey(endKey string) *PostIndexInfoOptions {
+	_options.EndKey = core.StringPtr(endKey)
 	return _options
 }
 
 // SetInclusiveEnd : Allow user to set InclusiveEnd
 func (_options *PostIndexInfoOptions) SetInclusiveEnd(inclusiveEnd bool) *PostIndexInfoOptions {
 	_options.InclusiveEnd = core.BoolPtr(inclusiveEnd)
-	return _options
-}
-
-// SetLimit : Allow user to set Limit
-func (_options *PostIndexInfoOptions) SetLimit(limit int64) *PostIndexInfoOptions {
-	_options.Limit = core.Int64Ptr(limit)
-	return _options
-}
-
-// SetSkip : Allow user to set Skip
-func (_options *PostIndexInfoOptions) SetSkip(skip int64) *PostIndexInfoOptions {
-	_options.Skip = core.Int64Ptr(skip)
-	return _options
-}
-
-// SetUpdateSeq : Allow user to set UpdateSeq
-func (_options *PostIndexInfoOptions) SetUpdateSeq(updateSeq bool) *PostIndexInfoOptions {
-	_options.UpdateSeq = core.BoolPtr(updateSeq)
-	return _options
-}
-
-// SetEndKey : Allow user to set EndKey
-func (_options *PostIndexInfoOptions) SetEndKey(endKey string) *PostIndexInfoOptions {
-	_options.EndKey = core.StringPtr(endKey)
 	return _options
 }
 
@@ -16593,6 +16592,18 @@ func (_options *PostIndexInfoOptions) SetKey(key string) *PostIndexInfoOptions {
 // SetKeys : Allow user to set Keys
 func (_options *PostIndexInfoOptions) SetKeys(keys []string) *PostIndexInfoOptions {
 	_options.Keys = keys
+	return _options
+}
+
+// SetLimit : Allow user to set Limit
+func (_options *PostIndexInfoOptions) SetLimit(limit int64) *PostIndexInfoOptions {
+	_options.Limit = core.Int64Ptr(limit)
+	return _options
+}
+
+// SetSkip : Allow user to set Skip
+func (_options *PostIndexInfoOptions) SetSkip(skip int64) *PostIndexInfoOptions {
+	_options.Skip = core.Int64Ptr(skip)
 	return _options
 }
 

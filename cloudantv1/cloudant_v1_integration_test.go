@@ -1234,21 +1234,16 @@ var _ = Describe(`CloudantV1 Integration Tests`, func() {
 		})
 		It(`PostIndexInfo(postIndexInfoOptions *PostIndexInfoOptions)`, func() {
 			postIndexInfoOptions := &cloudantv1.PostIndexInfoOptions{
-				Db:              core.StringPtr("testString"),
-				AttEncodingInfo: core.BoolPtr(false),
-				Attachments:     core.BoolPtr(false),
-				Conflicts:       core.BoolPtr(false),
-				Descending:      core.BoolPtr(false),
-				IncludeDocs:     core.BoolPtr(false),
-				InclusiveEnd:    core.BoolPtr(true),
-				Limit:           core.Int64Ptr(int64(0)),
-				Skip:            core.Int64Ptr(int64(0)),
-				UpdateSeq:       core.BoolPtr(false),
-				EndKey:          core.StringPtr("testString"),
-				Key:             core.StringPtr("testString"),
-				Keys:            []string{"_design/cookbook"},
-				StartKey:        core.StringPtr("testString"),
-				Type:            []string{"search"},
+				Db:           core.StringPtr("testString"),
+				Descending:   core.BoolPtr(false),
+				EndKey:       core.StringPtr("testString"),
+				InclusiveEnd: core.BoolPtr(true),
+				Key:          core.StringPtr("testString"),
+				Keys:         []string{"_design/cookbook"},
+				Limit:        core.Int64Ptr(int64(0)),
+				Skip:         core.Int64Ptr(int64(0)),
+				StartKey:     core.StringPtr("testString"),
+				Type:         []string{"search"},
 			}
 
 			indexInfoResult, response, err := cloudantService.PostIndexInfo(postIndexInfoOptions)
