@@ -1,4 +1,4 @@
-# IBM Cloudant Go SDK Version 0.10.23 Detailed Documentation
+# IBM Cloudant Go SDK Version 0.10.24 Detailed Documentation
 
 ## Table of Contents
 
