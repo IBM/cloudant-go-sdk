@@ -1,6 +1,6 @@
 module github.com/IBM/cloudant-go-sdk
 
-go 1.26.0
+go 1.26.7
 
 toolchain go1.27.0
 
@@ -9,7 +9,7 @@ require (
 	github.com/go-openapi/strfmt v0.28.0
 	github.com/go-playground/validator/v10 v10.30.6
 	github.com/onsi/ginkgo v1.16.5
-	github.com/onsi/gomega v1.45.0
+	github.com/onsi/gomega v1.47.1
 	golang.org/x/net v0.65.0
 )
 
